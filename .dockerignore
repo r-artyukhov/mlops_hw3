@@ -1,0 +1,11 @@
+.venv
+.local
+dist
+.idea
+.git
+.env
+artifacts
+__pycache__
+.pytest_cache
+pytest-cache-files-*
+*.db

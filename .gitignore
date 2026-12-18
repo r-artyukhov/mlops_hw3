@@ -1,0 +1,11 @@
+.venv/
+.local/
+dist/
+.idea/
+__pycache__/
+.pytest_cache/
+pytest-cache-files-*/
+.env
+*.db
+artifacts/
+!artifacts/.gitkeep

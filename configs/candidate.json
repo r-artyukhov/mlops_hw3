@@ -1,0 +1,5 @@
+{
+  "extends": "baseline",
+  "name": "candidate",
+  "rerank": true
+}

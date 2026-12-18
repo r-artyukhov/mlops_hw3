@@ -1,0 +1,56 @@
+name: nimbus-hw3
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg17
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U nimbus]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  jaeger:
+    image: jaegertracing/all-in-one:1.68.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+      SPAN_STORAGE_TYPE: badger
+      BADGER_EPHEMERAL: "false"
+      BADGER_DIRECTORY_VALUE: /badger/data
+      BADGER_DIRECTORY_KEY: /badger/key
+    ports:
+      - 127.0.0.1:16686:16686
+    volumes:
+      - traces:/badger
+    user: "0:0"
+  domain:
+    build: .
+    env_file: .env
+    command: [uvicorn, nimbus.domain:app, --host, 0.0.0.0, --port, "8001"]
+    ports:
+      - 127.0.0.1:8001:8001
+    depends_on:
+      db:
+        condition: service_healthy
+  app:
+    build: .
+    env_file: .env
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - 127.0.0.1:8000:8000
+    volumes:
+      - ./artifacts:/app/artifacts
+    depends_on:
+      db:
+        condition: service_healthy
+      domain:
+        condition: service_started
+      jaeger:
+        condition: service_started
+volumes:
+  database:
+  traces:

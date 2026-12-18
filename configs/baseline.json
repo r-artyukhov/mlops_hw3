@@ -1,0 +1,23 @@
+{
+  "name": "baseline",
+  "prompt_version": "system",
+  "planner_prompt_version": "plan",
+  "answer_prompt_version": "answer",
+  "top_k": 5,
+  "fetch_k": 12,
+  "rerank": false,
+  "chunk_chars": 900,
+  "context_bytes": 24000,
+  "context_tokens": 8192,
+  "max_input_chars": 6000,
+  "max_output_tokens": 2048,
+  "max_llm_calls": 6,
+  "max_tool_calls": 10,
+  "max_repeated_calls": 2,
+  "request_timeout": 180,
+  "http_timeout": 120,
+  "retries": 2,
+  "concurrency": 2,
+  "temperature": 0,
+  "think": true
+}

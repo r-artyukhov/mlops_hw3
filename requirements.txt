@@ -1,0 +1,11 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+sqlalchemy==2.0.40
+psycopg[binary]==3.2.9
+pgvector==0.4.1
+httpx==0.28.1
+pydantic==2.11.4
+pytest==8.3.5
+pytest-asyncio==0.26.0
+opentelemetry-sdk==1.32.1
+opentelemetry-exporter-otlp-proto-http==1.32.1
